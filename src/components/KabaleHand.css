@@ -1,0 +1,113 @@
+.kabale-hand {
+  container-type: inline-size;
+  display: grid;
+  place-items: start center;
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  background-color: #164839;
+  background-image:
+    radial-gradient(ellipse at 50% 30%, #ffffff09, transparent 72%),
+    repeating-linear-gradient(118deg, #ffffff02 0 1px, transparent 1px 4px),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E");
+}
+
+.kabale-card {
+  position: relative;
+  grid-area: 1 / 1;
+  width: 23cqw;
+  aspect-ratio: 9 / 14;
+  margin-top: 4.5cqw;
+  transform-origin: 50% 288%;
+  rotate: calc(var(--slot) * 12deg);
+}
+
+/* Keep the hit area still while the artwork moves underneath the pointer. */
+.kabale-face {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: 5.625% / 3.616%;
+  box-shadow: -0.3cqw 0.6cqw 1.2cqw #061a1370;
+  background: #fdf0d3 center / 100% 100% no-repeat;
+  color: #172d25;
+}
+
+.kabale-card:not([data-rank="A"]) .kabale-face {
+  background-size: 300% 100%;
+}
+
+.kabale-card[data-rank="J"] .kabale-face {
+  background-position: left;
+  color: #a41920;
+}
+
+.kabale-card[data-rank="K"] .kabale-face {
+  background-position: right;
+  color: #a41920;
+}
+
+.kabale-index {
+  position: absolute;
+  inset: 3% auto auto 4%;
+  display: flex;
+  align-items: center;
+  gap: 0.35cqw;
+  font: 700 5cqw/1 Georgia, 'Times New Roman', serif;
+  letter-spacing: -0.045em;
+  -webkit-text-stroke: 0.26cqw #fdf0d3;
+  paint-order: stroke fill;
+}
+
+.kabale-index span {
+  font-size: 0.78em;
+}
+
+.kabale-index:last-child {
+  inset: auto 4% 3% auto;
+  rotate: 180deg;
+}
+
+@media (hover: hover) {
+  .kabale-card:hover {
+    z-index: 1;
+  }
+
+  .kabale-card:hover .kabale-face {
+    box-shadow: 0 1.8cqw 2.4cqw #061a1399, 0 0 0 0.25cqw #ffe2a5;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kabale-face {
+    transition: translate 200ms ease-out, rotate 200ms ease-out, scale 160ms ease-out, box-shadow 200ms ease-out;
+  }
+
+  .kabale-link:focus-visible .kabale-face {
+    translate: calc(var(--slot) * 1.4cqw) -1cqw;
+  }
+
+  @media (hover: hover) {
+    .kabale-link:hover .kabale-face {
+      translate: calc(var(--slot) * 1.4cqw) -1cqw;
+    }
+
+    .kabale-card:has(~ .kabale-card:hover) .kabale-face {
+      translate: -3.5cqw -0.5cqw;
+    }
+
+    .kabale-card:hover ~ .kabale-card .kabale-face {
+      translate: 3.5cqw -0.5cqw;
+    }
+
+    .kabale-card:hover .kabale-face {
+      translate: calc(var(--slot) * 1.1cqw) -2.4cqw;
+      rotate: calc(var(--slot) * -6deg);
+      scale: 1.04;
+    }
+  }
+
+  .kabale-link:active .kabale-face {
+    scale: 0.98;
+    transition-duration: 80ms;
+  }
+}
