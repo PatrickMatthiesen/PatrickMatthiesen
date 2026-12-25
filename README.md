@@ -9,6 +9,7 @@ I build for anyone who wants what I make, so everything is open source. If it is
 [![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white)](https://github.com/PatrickMatthiesen?tab=repositories&language=go)
 [![Play Kabale](https://img.shields.io/badge/Play-Kabale-15803D?style=flat-square)](https://patrickmatthiesen.github.io/kabale/)
 [![Gantry Docs](https://img.shields.io/badge/Docs-Gantry-0F172A?style=flat-square)](https://patrickmatthiesen.github.io/Gantry/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square)](https://www.linkedin.com/in/patrick-bohn-matthiesen-660767213/)
 <!-- Optional once live: [![Website](https://img.shields.io/badge/Web-patrickbm.com-111827?style=flat-square)](https://patrickbm.com) -->
 
 ---
